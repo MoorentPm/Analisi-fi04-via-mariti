@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moorent Pm — Analisi FI–04 · Via Mariti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nero:#232323; --grigio:#ACA5A5; --rosa:#F3DFD9; --bianco:#FFFFFF;
+    --cream:#FAF7F5; --rosso:#B5504B; --verde:#5C8A6A; --ambra:#8A6A3E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--nero);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  .mono{font-family:'DM Mono',monospace;}
+
+  .hero{position:relative;background:var(--nero);color:var(--bianco);padding:64px 8vw 72px;overflow:hidden;}
+  .hero::before{content:"";position:absolute;inset:0;background-image:
+    radial-gradient(circle at 15% 25%, rgba(243,223,217,0.10) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(243,223,217,0.07) 0%, transparent 45%);pointer-events:none;}
+  .hero-inner{position:relative;max-width:980px;}
+  .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:40px;}
+  .brand-mark{font-weight:700;font-size:0.95rem;letter-spacing:0.14em;}
+  .brand-mark span{color:var(--grigio);font-weight:400;}
+  .brand-divider{width:1px;height:16px;background:rgba(255,255,255,0.25);}
+  .brand-sub{font-size:0.75rem;color:var(--grigio);letter-spacing:0.08em;text-transform:uppercase;}
+  .hero-eyebrow{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:16px;font-weight:500;}
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3.3rem);font-weight:500;line-height:1.1;margin-bottom:18px;}
+  .hero h1 em{font-style:italic;color:var(--rosa);}
+  .hero-sub{font-size:1rem;color:rgba(255,255,255,0.78);max-width:660px;}
+  .hero-meta{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap;}
+  .hm .num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--rosa);font-weight:500;}
+  .hm .lab{font-size:0.7rem;color:var(--grigio);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;}
+
+  .section{padding:52px 8vw;max-width:1180px;margin:0 auto;}
+  .section-title{font-size:1.85rem;font-weight:500;margin-bottom:8px;}
+  .section-lead{color:#5c5555;max-width:700px;font-size:0.95rem;margin-bottom:30px;}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media(max-width:760px){.duo{grid-template-columns:1fr;}}
+  .unit-card{background:var(--bianco);border:1px solid #ECE4E1;border-radius:2px;padding:28px 30px;}
+  .unit-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--grigio);background:var(--cream);padding:4px 10px;border-radius:20px;margin-bottom:12px;}
+  .unit-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:500;}
+  .unit-sub{font-size:0.82rem;color:var(--grigio);margin-bottom:18px;}
+  .kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #EDE5E2;font-size:0.9rem;}
+  .kv:last-child{border-bottom:none;}
+  .kv .k{color:#6b6363;}
+  .kv .v{font-weight:500;}
+  .kv .v.mono{font-size:0.85rem;}
+  .badge{display:inline-block;font-size:0.7rem;padding:4px 12px;border-radius:20px;font-weight:500;margin-top:14px;}
+  .b-ok{background:#E7F0EA;color:var(--verde);}
+  .b-warn{background:#F6EDE0;color:var(--ambra);}
+  .links-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .link-pill{font-size:0.76rem;padding:7px 14px;border-radius:20px;background:var(--cream);border:1px solid #E4DAD5;text-decoration:none;color:var(--nero);display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;}
+  .link-pill:hover{background:var(--nero);color:var(--bianco);border-color:var(--nero);}
+  .b-bad{background:#F5E4E3;color:var(--rosso);}
+
+  .assumption-box{background:var(--bianco);border:1px solid #ECE4E1;border-left:3px solid var(--rosa);padding:26px 30px;margin-top:26px;}
+  .assumption-box h4{font-family:'DM Sans',sans-serif;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--grigio);margin-bottom:12px;}
+  .assumption-box li{font-size:0.88rem;margin-left:18px;padding:4px 0;color:#413c3c;}
+  .assumption-box li b{color:var(--nero);}
+
+  .table-wrap{overflow-x:auto;border:1px solid #ECE4E1;background:var(--bianco);}
+  table{width:100%;border-collapse:collapse;min-width:720px;}
+  th{background:var(--nero);color:var(--bianco);font-weight:500;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;padding:13px 16px;text-align:left;}
+  th.r, td.r{text-align:right;}
+  td{padding:12px 16px;font-size:0.88rem;border-bottom:1px solid #F1EBE8;}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-family:'DM Mono',monospace;font-size:0.84rem;}
+  td.neg{color:var(--rosso);}
+  td.pos{color:var(--verde);font-weight:500;}
+  tr.total td{background:var(--rosa);font-weight:700;border-top:2px solid var(--nero);}
+  tr.sub td{background:#FCFAF9;font-style:italic;color:#6b6363;}
+  .caveat{font-size:0.8rem;color:var(--grigio);margin-top:14px;padding-left:16px;border-left:2px solid var(--rosa);font-style:italic;max-width:760px;}
+
+  .payback-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px;}
+  @media(max-width:760px){.payback-grid{grid-template-columns:1fr;}}
+  .pb-card{background:var(--bianco);border:1px solid #ECE4E1;padding:26px;text-align:center;}
+  .pb-card.hl{border-color:var(--nero);border-width:2px;}
+  .pb-scenario{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--grigio);margin-bottom:8px;}
+  .pb-years{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:500;line-height:1;}
+  .pb-years.bad{color:var(--rosso);}
+  .pb-years.warn{color:var(--ambra);}
+  .pb-years.ok{color:var(--verde);}
+  .pb-note{font-size:0.78rem;color:#6b6363;margin-top:10px;}
+
+  .verdict{background:var(--nero);color:var(--bianco);padding:60px 8vw;position:relative;overflow:hidden;}
+  .verdict::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 50% 0%, rgba(243,223,217,0.08) 0%, transparent 55%);}
+  .verdict-inner{position:relative;max-width:820px;margin:0 auto;}
+  .verdict h2{font-size:2rem;font-weight:500;margin-bottom:20px;}
+  .verdict h2 em{color:var(--rosa);font-style:italic;}
+  .verdict p{color:rgba(255,255,255,0.8);font-size:0.95rem;margin-bottom:16px;}
+  .verdict p b{color:var(--rosa);}
+  .lever{border-top:1px solid rgba(255,255,255,0.12);padding:14px 0 14px 24px;position:relative;font-size:0.9rem;color:rgba(255,255,255,0.85);}
+  .lever::before{content:"→";position:absolute;left:0;color:var(--rosa);}
+  .lever b{color:var(--bianco);}
+
+  footer{padding:26px 8vw;text-align:center;font-size:0.72rem;color:var(--grigio);letter-spacing:0.04em;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="brand-mark"><b>MOORENT</b> <span>Pm</span></div>
+      <div class="brand-divider"></div>
+      <div class="brand-sub">Analisi Interna · Riservata</div>
+    </div>
+    <div class="hero-eyebrow">Approfondimento FI–04 · Via G. F. Mariti 23B/1, Firenze</div>
+    <h1>L'operazione regge<br>i suoi <em>numeri</em>?</h1>
+    <p class="hero-sub">Analisi dei dati preliminari di andamento forniti dal venditore, messi in relazione con buonuscita (€88.000) e canone (€3.050/mese). Dati dichiarati e non ancora verificati: la conferma passa dal sopralluogo e dai report ufficiali.</p>
+    <div class="hero-meta">
+      <div class="hm"><div class="num">€ 88.000</div><div class="lab">Buonuscita richiesta</div></div>
+      <div class="hm"><div class="num">€ 36.600</div><div class="lab">Affitto annuo (2 unità)</div></div>
+      <div class="hm"><div class="num">~€ 73.000</div><div class="lab">Fatturato ultimi 12 mesi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DATI RICEVUTI ===== -->
+<section class="section">
+  <h2 class="section-title">I dati ricevuti</h2>
+  <p class="section-lead">Due unità con storie molto diverse: un trilocale maturo e performante, un bilocale al primo anno di vita ancora lontano dal regime.</p>
+
+  <div class="duo">
+    <div class="unit-card">
+      <span class="unit-tag">UNITÀ A · TRILOCALE</span>
+      <div class="unit-name">"Rifredi Chic Apartment"</div>
+      <div class="unit-sub">6 posti letto · attiva da almeno 2 anni</div>
+      <div class="kv"><span class="k">Fatturato 2025 (gen–dic)</span><span class="v mono">€ 46.982</span></div>
+      <div class="kv"><span class="k">Notti / prenotazioni 2025</span><span class="v mono">279 / 201</span></div>
+      <div class="kv"><span class="k">Occupazione 2025</span><span class="v mono">76,4%</span></div>
+      <div class="kv"><span class="k">ADR 2025 (derivato)</span><span class="v mono">~€ 168</span></div>
+      <div class="kv"><span class="k">2026 gen–lug</span><span class="v mono">€ 31.076 · 168 notti · 79,3%</span></div>
+      <div class="kv"><span class="k">ADR 2026 (derivato)</span><span class="v mono">~€ 185 (+10%)</span></div>
+      <div class="kv"><span class="k">Proiezione 2026 intero</span><span class="v mono">€ 53–56.000</span></div>
+      <span class="badge b-ok">Solida e in crescita</span>
+    </div>
+    <div class="unit-card">
+      <span class="unit-tag">UNITÀ B · BILOCALE</span>
+      <div class="unit-name">"Nido Charme Firenze"</div>
+      <div class="unit-sub">4 posti letto · attiva da luglio 2025 (primo anno)</div>
+      <div class="kv"><span class="k">Fatturato lug 25–lug 26</span><span class="v mono">€ 22.861</span></div>
+      <div class="kv"><span class="k">Notti / prenotazioni</span><span class="v mono">169 / 108</span></div>
+      <div class="kv"><span class="k">Occupazione</span><span class="v mono">42,6%</span></div>
+      <div class="kv"><span class="k">ADR (derivato)</span><span class="v mono">~€ 135</span></div>
+      <div class="kv"><span class="k">Andamento</span><span class="v">Picchi set. e mag., inverno debole</span></div>
+      <div class="kv"><span class="k">Soggiorno medio</span><span class="v mono">~1,6 notti</span></div>
+      <div class="kv"><span class="k">Regime</span><span class="v">Ramp-up non concluso</span></div>
+      <span class="badge b-warn">L'incognita dell'operazione</span>
+    </div>
+  </div>
+
+  <div class="assumption-box">
+    <h4>Assunzioni dichiarate — da verificare prima di firmare qualunque cosa</h4>
+    <ul>
+      <li><b>"Entrata" trattata come fatturato lordo</b> (prima di commissioni OTA). Se fosse già il netto Airbnb, i margini migliorano sensibilmente — è la verifica n.1 da fare.</li>
+      <li><b>RISOLTA — I dati includono tutti i canali:</b> il trilocale conta ~460 prenotazioni in 24 mesi ma solo 37 recensioni Airbnb; con un tasso di recensione tipico del 60–70%, Airbnb è chiaramente un canale minoritario e il PMS aggrega anche Booking. Il fatturato di ~€73k è quindi il totale: <b>non esiste fatturato Booking nascosto da sommare</b>.</li>
+      <li><b>Pulizie ipotizzate a carico ospite</b> (fee inclusa in Entrata, costo ≈ ricavo). Se fossero a carico gestione: ~310 turnover/anno ≈ €12–15.000 in più di costi, che azzererebbero il margine in quasi tutti gli scenari.</li>
+      <li><b>Utenze e consumabili stimati €5.000/anno</b> (riscaldamento e condominio già inclusi nel canone).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== REPUTAZIONE ===== -->
+<section class="section" style="padding-top:8px;">
+  <h2 class="section-title">Reputazione online</h2>
+  <p class="section-lead">Dati estratti dagli annunci pubblici Airbnb e Booking di entrambe le unità. La reputazione è parte dell'asset che si acquista — ed è parzialmente trasferibile con la cessione.</p>
+
+  <div class="duo">
+    <div class="unit-card">
+      <span class="unit-tag">UNITÀ A · TRILOCALE · "CAREGGI-RIFREDI CHIC"</span>
+      <div class="unit-name">Buona, non eccellente</div>
+      <div class="unit-sub">Su entrambi i canali dal 2024 · CIN presente</div>
+      <div class="kv"><span class="k">Airbnb</span><span class="v mono">★ 4,68 · 37 recensioni</span></div>
+      <div class="kv"><span class="k">Booking</span><span class="v mono">9,0</span></div>
+      <div class="kv"><span class="k">Distribuzione Airbnb</span><span class="v mono">81% a 5★ · 3% a 1★</span></div>
+      <div class="kv"><span class="k">Punteggi deboli</span><span class="v mono">Posizione 4,4 · Q/P 4,5 · Accuratezza 4,6</span></div>
+      <div class="kv"><span class="k">Tema ricorrente</span><span class="v">Rumore (5 menzioni nelle recensioni)</span></div>
+      <span class="badge b-warn">4,68 limita la crescita dell'ADR</span>
+      <div class="links-row">
+        <a class="link-pill" href="https://www.airbnb.it/rooms/1312462531308584614" target="_blank">🏠 Annuncio Airbnb</a>
+        <a class="link-pill" href="https://www.booking.com/Share-twO1ue" target="_blank">🏠 Annuncio Booking</a>
+      </div>
+    </div>
+    <div class="unit-card">
+      <span class="unit-tag">UNITÀ B · BILOCALE · "NIDO CHARME"</span>
+      <div class="unit-name">Eccellente ma giovane</div>
+      <div class="unit-sub">Attiva da lug. 2025 · CIN presente</div>
+      <div class="kv"><span class="k">Airbnb</span><span class="v mono">★ 4,89 · 9 recensioni (Superhost)</span></div>
+      <div class="kv"><span class="k">Booking</span><span class="v mono">8,9 · 26 recensioni</span></div>
+      <div class="kv"><span class="k">Distribuzione Airbnb</span><span class="v mono">89% a 5★ · 0% sotto le 4★</span></div>
+      <div class="kv"><span class="k">Punteggi forti</span><span class="v mono">Q/P 4,9 · Pulizia 4,8</span></div>
+      <div class="kv"><span class="k">Canale prevalente</span><span class="v">Booking (26 vs 9 recensioni)</span></div>
+      <div class="kv"><span class="k">Nota indirizzo</span><span class="v">Booking indica civico 102 vs 23B/1 — verificare</span></div>
+      <span class="badge b-ok">Base reputazionale sana per crescere</span>
+      <div class="links-row">
+        <a class="link-pill" href="https://www.airbnb.it/rooms/1463822170771265086" target="_blank">🏠 Annuncio Airbnb</a>
+        <a class="link-pill" href="https://www.booking.com/Share-HHhW5V" target="_blank">🏠 Annuncio Booking</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="assumption-box">
+    <h4>Cosa dicono le recensioni ai fini dell'acquisto</h4>
+    <ul>
+      <li><b>Troppo poche recensioni per €88.000 di buonuscita.</b> L'intero portafoglio documentato vale ~72 recensioni (Airbnb: 37 + 9 · Booking: 26 sul bilocale, conteggio trilocale non visibile). Per una buonuscita che dovrebbe remunerare l'"avviamento", è una base reputazionale sottile: si stanno pagando oltre €1.200 per recensione esistente. Un avviamento maturo, a questi prezzi, dovrebbe presentarsi con centinaia di recensioni consolidate.</li>
+      <li><b>E su Airbnb quelle recensioni si perdono comunque:</b> gli annunci Airbnb non si trasferiscono con la cessione — il profilo è del venditore. Le 46 recensioni Airbnb (con lo status Superhost) svaniscono al passaggio e vanno ricostruite da zero, con il ranking penalizzato tipico dei nuovi annunci nei primi mesi. Resta trasferibile solo la pagina Booking. In pratica: una parte rilevante dell'avviamento che si sta pagando non arriva mai al compratore.</li>
+      <li><b>Gestione già professionale:</b> il venditore è un property manager di mestiere (Superhost, risposta 100% entro un'ora). La performance attuale riflette già una gestione curata — il margine di miglioramento gestionale per un subentrante è limitato, e non si può contare su un "alpha" gestionale per giustificare il prezzo.</li>
+      <li><b>Il 4,68 del trilocale è un tetto:</b> con posizione valutata 4,4 e lamentele sul rumore (fattori strutturali, non gestionali), spingere l'ADR oltre i livelli attuali sarà difficile. Il trend +10% del 2026 potrebbe già essere vicino al massimo.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CONTO ECONOMICO ===== -->
+<section class="section" style="padding-top:8px;">
+  <h2 class="section-title">Conto economico — tre scenari</h2>
+  <p class="section-lead">Prudenziale = i numeri di oggi restano così. Base = il bilocale matura verso il 55% di occupazione. Ottimistico = trilocale conferma il trend 2026 e bilocale arriva a regime pieno.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Voce (annua)</th><th class="r">Prudenziale</th><th class="r">Base</th><th class="r">Ottimistico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fatturato lordo (A + B)</td><td class="num r">€ 70.000</td><td class="num r">€ 82.000</td><td class="num r">€ 90.000</td></tr>
+        <tr class="sub"><td style="padding-left:30px;">di cui trilocale</td><td class="num r">47.000</td><td class="num r">52.000</td><td class="num r">55.000</td></tr>
+        <tr class="sub"><td style="padding-left:30px;">di cui bilocale</td><td class="num r">23.000</td><td class="num r">30.000</td><td class="num r">35.000</td></tr>
+        <tr><td>Commissioni OTA (15%)</td><td class="num r neg">− 10.500</td><td class="num r neg">− 12.300</td><td class="num r neg">− 13.500</td></tr>
+        <tr><td>Utenze e consumabili</td><td class="num r neg">− 5.000</td><td class="num r neg">− 5.000</td><td class="num r neg">− 5.000</td></tr>
+        <tr><td>Affitto (€3.050 × 12)</td><td class="num r neg">− 36.600</td><td class="num r neg">− 36.600</td><td class="num r neg">− 36.600</td></tr>
+        <tr><td><b>Margine ante imposte</b></td><td class="num r">€ 17.900</td><td class="num r">€ 28.100</td><td class="num r">€ 34.900</td></tr>
+        <tr><td>Imposte e contributi (stima regime d'impresa, ~40%)</td><td class="num r neg">− 7.500</td><td class="num r neg">− 11.500</td><td class="num r neg">− 14.000</td></tr>
+        <tr class="total"><td>Margine netto stimato</td><td class="num r">€ 10.400</td><td class="num r">€ 16.600</td><td class="num r">€ 20.900</td></tr>
+        <tr><td>Margine mensile equivalente</td><td class="num r">€ 867</td><td class="num r">€ 1.383</td><td class="num r">€ 1.742</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caveat">Il margine è prima di eventuale gestione professionale. Con gestione Moorent Pm online (15% sul netto post-OTA), lo scenario base perderebbe ulteriori ~€10.000/anno, riducendo il netto a ~€6–7.000 e allungando il payback oltre i 12 anni. Anche questo dice qualcosa sul prezzo richiesto.</p>
+</section>
+
+<!-- ===== PAYBACK ===== -->
+<section class="section" style="padding-top:8px;">
+  <h2 class="section-title">Payback della buonuscita (€88.000)</h2>
+  <p class="section-lead">Quanti anni di margine servono per rientrare dal solo costo d'ingresso. Il contratto 4+4 garantisce al massimo 8 anni certi.</p>
+
+  <div class="payback-grid">
+    <div class="pb-card">
+      <div class="pb-scenario">Prudenziale</div>
+      <div class="pb-years bad">~8,5 anni</div>
+      <div class="pb-note">€88.000 ÷ €10.400/anno.<br>Oltre l'intero orizzonte certo del 4+4.</div>
+    </div>
+    <div class="pb-card hl">
+      <div class="pb-scenario">Base</div>
+      <div class="pb-years warn">~5,3 anni</div>
+      <div class="pb-note">€88.000 ÷ €16.600/anno.<br>Tutto il primo quadriennio e oltre solo per rientrare.</div>
+    </div>
+    <div class="pb-card">
+      <div class="pb-scenario">Ottimistico</div>
+      <div class="pb-years warn">~4,2 anni</div>
+      <div class="pb-note">€88.000 ÷ €20.900/anno.<br>Anche nel migliore dei casi, il primo 4+4 quasi tutto assorbito dal rientro.</div>
+    </div>
+  </div>
+  <p class="caveat">Benchmark: per cessioni di attività senza mura una buonuscita ragionevole si colloca tipicamente tra 2 e 3 volte il margine annuo dimostrato. Sui margini netti attuali (tra prudenziale e base) significa €25.000–45.000 — la richiesta di €88.000 è circa il doppio del limite alto, e sta prezzando il potenziale del bilocale, non i risultati ottenuti.</p>
+</section>
+
+<!-- ===== VERDETTO ===== -->
+<section class="verdict">
+  <div class="verdict-inner">
+    <h2>Verdetto: <em>non a queste condizioni</em></h2>
+    <p>Il trilocale è un buon asset: 76% di occupazione, ADR in crescita del 10%, trend 2026 positivo. Ma <b>l'intera economia dell'operazione poggia su una sola unità</b>, mentre il bilocale — al 42,6% di occupazione dopo un anno — oggi copre a malapena la propria quota di affitto. E la buonuscita di €88.000 è calibrata come se entrambe le unità girassero a regime.</p>
+    <p>Comprare a €88.000 significa pagare oggi, a prezzo pieno, un risultato che il venditore non ha ancora dimostrato. Nello scenario base Davide lavorerebbe oltre 5 anni solo per andare in pari — e nello scenario prudenziale non rientrerebbe nemmeno entro l'orizzonte certo del contratto.</p>
+    <p>L'analisi degli annunci pubblici ha rafforzato questa conclusione: <b>i dati includono già tutti i canali</b> (nessun fatturato Booking nascosto da sommare), la gestione attuale è già professionale (poco margine di miglioramento gestionale), e il rating 4,68 del trilocale — con posizione e rumore come punti deboli strutturali — limita la crescita futura dell'ADR.</p>
+    <div style="margin-top:28px;">
+      <div class="lever"><b>Leva negoziale n.1:</b> il bilocale al 42,6% è un dato oggettivo e documentato dal venditore stesso. Ogni euro sopra €35–45.000 di buonuscita va giustificato da lui, non da noi.</div>
+      <div class="lever"><b>Leva negoziale n.2:</b> l'avviamento che si paga è sottile e in parte non trasferibile. ~72 recensioni totali documentate sono poche per €88.000, il rating 4,68 del trilocale ha criticità strutturali (posizione 4,4, rumore ricorrente), e le 46 recensioni Airbnb con lo status Superhost si perdono comunque al passaggio: quella parte di avviamento non arriva mai al compratore, e non va pagata.</div>
+      <div class="lever"><b>Verifiche rimanenti (possono migliorare il quadro):</b> chiarire se "Entrata" è lordo o netto OTA e chi paga le pulizie. Nel migliore dei casi il margine netto base sale verso €25.000/anno e il payback scende a ~3,5 anni.</div>
+      <div class="lever"><b>Struttura alternativa:</b> proporre buonuscita ridotta + eventuale earn-out legato ai risultati reali del bilocale nei primi 12–18 mesi. Sposta il rischio del ramp-up su chi lo sta vendendo come già compiuto.</div>
+      <div class="lever"><b>Da chiedere al sopralluogo:</b> estratti conto payout piattaforme (non screenshot), contratto d'affitto in essere e sua cedibilità, costi reali di pulizie e utenze, eventuali contenziosi condominiali. In più: <b>stato urbanistico e cambio di destinazione d'uso</b> ad attività ricettiva — chi ne sostiene costi e tempi, se il condominio può opporsi, e come si colloca l'immobile rispetto al regolamento del Comune di Firenze sugli affitti brevi (in evoluzione, da verificare puntualmente). Se il cambio d'uso è a carico dell'acquirente, è un ulteriore costo che riduce la buonuscita sostenibile.</div>
+    </div>
+  </div>
+</section>
+
+<footer>MOORENT PM · Analisi interna FI–04 · Via G. F. Mariti 23B/1, Firenze · Dati venditore non verificati</footer>
+
+</body>
+</html>
